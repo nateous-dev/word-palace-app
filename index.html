@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Word Palace</title>
+<meta name="theme-color" content="#6c3fc5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Word Palace">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eee6d8;font:16px/1.45 system-ui,-apple-system,sans-serif;color:#2d2340}
+#app{max-width:430px;margin:0 auto;background:#fff8ea;min-height:100vh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;background:#6c3fc5;color:#fff;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
+header h1{flex:1;margin:0;font-size:19px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+main{padding:12px}
+button,.btn{min-height:44px;min-width:44px;border:1px solid #cbbbe8;border-radius:12px;background:#fff;color:#2d2340;font:inherit;font-weight:600;padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button.primary,.btn.primary{background:#f07a16;border-color:#f07a16;color:#fff}
+button.on{background:#6c3fc5;color:#fff}
+button:disabled{opacity:.45}
+header button{background:transparent;color:#fff;border-color:#ffffff66}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.grow{flex:1}
+.card{background:#fff;border:1px solid #eadfca;border-radius:16px;padding:12px;margin:10px 0}
+input[type=text],textarea,select{width:100%;min-height:44px;font:inherit;padding:10px;border:1px solid #cbbbe8;border-radius:10px;background:#fff}
+textarea{min-height:140px}
+label{font-weight:700;display:block;margin-top:10px}
+progress{width:100%;height:12px;accent-color:#f07a16}
+small,.muted{color:#6d637e}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs div{width:96px}.thumbs img{width:96px;height:96px;object-fit:cover;border-radius:8px}.thumbs button{width:96px}
+#viewport{position:relative;overflow:hidden;border-radius:14px;border:2px solid #6c3fc5;background:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#viewport.zoomed,#viewport.moving{touch-action:none}
+#stage{position:relative;transform-origin:0 0}
+#stage img{display:block;width:100%;pointer-events:none;-webkit-touch-callout:none}
+.spot{position:absolute;transform:translate(-50%,-50%);min-height:44px;min-width:44px;padding:2px 6px;font-size:13px;border:0;background:transparent;touch-action:none}
+.spot span{background:#fffffff0;border:2px solid #6c3fc5;border-radius:10px;padding:2px 6px;white-space:nowrap}
+.spot.now span{background:#ffd23f;border-color:#f07a16;box-shadow:0 0 0 4px #f07a1688}
+.spot.drawn{border-radius:8px}
+.spot.drawn.now{background:#ffd23f55;box-shadow:0 0 0 3px #f07a16}
+.spot.drawn.cover{background:#fff;border:2px dashed #6c3fc5}
+.mask{position:absolute;background:#6c3fc5;pointer-events:none}
+.inpicture .spot:not(.drawn){min-width:0;min-height:0;padding:0;font-size:9px;z-index:2}
+.inpicture .spot:not(.drawn) span{border-width:1px;padding:0 3px}
+.sentence{display:block;width:100%;text-align:left;justify-content:flex-start;margin:6px 0;font-weight:400;display:block}
+.sentence.now{background:#fff0bd;border-color:#f07a16}
+mark{background:none;color:#6c3fc5;font-weight:700;text-decoration:underline}
+.speeds button{flex:1;padding:4px}
+.quizpic{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px;border:2px solid #cbbbe8}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.right{background:#cdf3d2!important}.bad{background:#ffd3d3!important}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(400px,92vw);background:#2d2340;color:#fff;border-radius:12px;padding:10px 14px;z-index:50}
+#voiceBar{font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" hidden></div>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
